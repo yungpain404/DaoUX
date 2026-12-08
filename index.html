@@ -16,8 +16,9 @@ body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 svg{flex:none}
-#bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--ln);flex-wrap:wrap}
-#bar b{font-size:15px}#bar small{color:var(--mu);flex:1;min-width:180px}
+#modesw{position:fixed;left:16px;bottom:16px;z-index:70;box-shadow:0 6px 20px var(--sh);border:1px solid var(--ln);background:var(--card)}
+#modesw button{padding:7px 16px}
+#modesw button.on{background:var(--mint)}
 .seg{display:inline-flex;background:var(--mint);border-radius:99px;padding:4px}
 .seg button{padding:7px 18px;border-radius:99px;font-weight:600;color:var(--mu)}
 .seg button.on{background:var(--card);color:var(--pd);box-shadow:0 1px 4px var(--sh)}
@@ -98,7 +99,12 @@ h2{font-size:22px;font-weight:700}
 .tgl{display:flex;align-items:center;gap:10px;cursor:pointer}
 .sl{display:grid;grid-template-columns:300px 1fr 1fr 1fr;gap:24px;align-items:start}
 .col{background:var(--mint);border-radius:20px;padding:16px;min-height:200px}
-.col.ov{outline:2px dashed var(--p)}
+.col.dz-over{outline:2px dashed var(--p);outline-offset:-2px;background:var(--grb)}
+.ti.dragging{opacity:.35}
+.ti.ins-b{box-shadow:0 -3px 0 0 var(--p),0 2px 8px var(--sh)}
+.ti.ins-a{box-shadow:0 3px 0 0 var(--p),0 2px 8px var(--sh)}
+.ti{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ti.ghost{margin:0}
 .col h4{font-size:18px}.col small{color:var(--mu);font-size:12px}
 .ti{background:var(--card);border-radius:16px;padding:10px;display:flex;gap:12px;margin-top:12px;position:relative;box-shadow:0 2px 8px var(--sh)}
 .ti .ph{width:64px;height:64px;border-radius:10px;flex:none}.ti .ph:after{display:none}
@@ -184,24 +190,43 @@ h2{font-size:22px;font-weight:700}
 .pickb .ph{width:48px;height:48px;border-radius:8px}.pickb .ph:after{display:none}
 .ai{background:var(--mint);color:var(--pd);border-radius:16px;padding:14px;display:flex;gap:10px;font-size:13px;margin:16px 20px}
 .acc{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 16px}
+
+/* language switch */
+.lang{display:inline-flex;gap:2px;background:var(--mint);border-radius:99px;padding:3px}
+.lang button{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;color:var(--mu)}
+.lang button svg.fl{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.lang button.on{background:var(--card);color:var(--pd);box-shadow:0 1px 4px var(--sh)}
+.lang button:not(.on) svg.fl{opacity:.55}
+.lang.sm button{padding:4px 7px;font-size:11px;gap:4px}.lang.sm button svg.fl{width:17px;height:12px}
+/* trips */
+.tsw{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.tchip{flex:none;text-align:left;padding:10px 14px;border-radius:16px;border:1px solid var(--ln);background:var(--card);min-width:150px;max-width:230px}
+.tchip b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchip small{display:flex;gap:6px;align-items:center;color:var(--mu);font-size:11px;margin-top:3px;white-space:nowrap}
+.tchip.on{border-color:var(--p);background:var(--mint);box-shadow:0 0 0 1px var(--p)}
+.tchip.new{border-style:dashed;border-color:var(--p);color:var(--pd);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;min-width:0}
+.ti{flex-wrap:wrap}
+.tn{flex:0 0 100%;display:flex;gap:8px;align-items:flex-start;margin-top:2px;padding:8px 10px;border-radius:12px;background:var(--amb);color:var(--am);font-size:12px;line-height:17px;cursor:pointer;text-align:left}
+.tn .nt{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.tn.add{background:none;border:1px dashed var(--ln);color:var(--mu);align-items:center}
+.tn.add:hover{border-color:var(--p);color:var(--pd)}
+.md .ph:after{display:none}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--mu);margin:14px 0 6px}
+.trl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);margin-top:10px}
+.trl.on{border-color:var(--p);background:var(--mint)}
 @media (max-width:900px){.web .grid4{grid-template-columns:1fr 1fr}.web .hg,.web .dg,.web .two{grid-template-columns:1fr}.web .sl{grid-template-columns:1fr 1fr}.web .links{display:none}.web .h1{font-size:40px;line-height:48px}.web .hi{height:260px}.web .stats{grid-template-columns:1fr 1fr}.web .tiles{grid-template-columns:1fr}.web .sp{grid-template-columns:1fr!important}.nav{padding:0 16px}}
-@media (max-width:480px){#root.app{padding:0;align-items:stretch}.pw{width:100%!important;height:100%!important}.device{position:static;width:100%;height:100%;padding:0;border-radius:0;transform:none!important;box-shadow:none}.phone{width:100%;height:100%;border-radius:0}.phone:before,.phone:after{display:none}.sbr{padding:8px 20px 0}}
+@media (max-width:480px){#modesw{left:8px;bottom:96px;transform:scale(.88);transform-origin:0 100%}#root.app{padding:0;align-items:stretch}.pw{width:100%!important;height:100%!important}.device{position:static;width:100%;height:100%;padding:0;border-radius:0;transform:none!important;box-shadow:none}.phone{width:100%;height:100%;border-radius:0}.phone:before,.phone:after{display:none}.sbr{padding:8px 20px 0}}
 </style>
 </head>
 <body>
-<div id="bar">
-  <b>🧳 Dạo · Demo tương tác</b>
-  <small>Luồng gợi ý: Khám phá → Chi tiết → Viết đánh giá → Đăng nhập → Hộ chiếu</small>
-  <div class="seg"><button data-a="mode:web" id="mw">Web</button><button data-a="mode:app" id="ma">App</button></div>
-  <span id="dev" style="color:var(--mu);font-size:12px"></span>
-  <button class="rs" data-a="reset">Làm lại từ đầu</button>
-</div>
+<div id="modesw" class="seg"><button data-a="mode:web" id="mw">Web</button><button data-a="mode:app" id="ma">App</button></div>
 <div id="root"></div>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+let LANG='vi';const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':'.');
 const pr=n=>n===0?'Miễn phí':'~'+fm(n)+'đ';
 const IC={
 compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/>',
@@ -228,17 +253,26 @@ vk:{n:'Phố ẩm thực Vĩnh Khánh',d:'Quận 4',r:4.5,c:96,cost:120000,b:['�
 tt:{n:'Công viên bờ sông Thủ Thiêm',d:'TP. Thủ Đức',r:4.3,c:2,cost:0,b:['Dữ liệu còn ít','a'],km:'0,8 km',tag:'Cộng đồng'},
 c42:{n:'Quán cà phê chung cư 42 Nguyễn Huệ',d:'Quận 1',sub:'Quận 1, Quán cà phê',r:0,c:0,cost:65000,b:['Chưa có đánh giá','n'],km:'2,2 km',tag:'Thông tin tham khảo',hrs:'7:00 – 19:00',lv:'~65.000đ',tm:'30 – 60 phút',intro:'Quán cà phê trong chung cư cũ, nổi tiếng với các tầng bán hàng nhỏ và ban công nhìn ra phố đi bộ.'},
 db:{n:'Nhà thờ Đức Bà',d:'Quận 1',cost:0},bt:{n:'Chợ Bến Thành',d:'Quận 1',cost:80000}};
+const NATIVE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const SL=[['sang','Sáng','8:00 – 11:30'],['chieu','Chiều','12:00 – 17:00'],['toi','Tối','18:00 – 21:30']];
 const REV=[{n:'Minh Anh',dt:'12 tháng 10, 2026',tags:['Đã xác minh','Đã đến'],s:5,sp:'45.000đ',t:'Nên đến buổi sáng trước 9h, ít người và ánh sáng đẹp. Gửi xe bên hông nhà thờ 10.000đ, nước mua ở quán đối diện.',col:'#0e7c7b'},{n:'Khoa Trần',dt:'3 tháng 10, 2026',tags:['Mới','Đã đến'],s:4,sp:'20.000đ',t:'Cuối tuần khá đông, mình xếp hàng khoảng 15 phút để chụp ảnh trong sảnh. Phù hợp đi cùng bạn bè.',col:'#d6336c'}];
 const DIST=['Quận 1','Quận 3','Quận 4','Bình Thạnh','Phú Nhuận','TP. Thủ Đức','Quận 7'];
 const ALLD=['Quận 1','Quận 3','Quận 4','Quận 5','Bình Thạnh','Phú Nhuận','TP. Thủ Đức','Quận 7','Quận 10','Gò Vấp'];
 const VIS=['Quận 1','Quận 3','Quận 4','Bình Thạnh','TP. Thủ Đức'];
-const fresh=()=>({mode:S0.mode,screen:'home',pid:'po',user:false,saved:['db','bt','vk','tt','po','c42'],plan:{sang:['po','db'],chieu:['bt','c42'],toi:['vk']},dist:null,chips:{chill:1,u100:1},verified:true,view:'map',sel:'tt',q:'quán cà phê view sông',tab:'plan',off:false,modal:null,after:null,prev:'home',
- R:{step:1,photos:2,rate:{c:5,p:4,s:3,e:5},spend:'45000',text:'',tips:['Gửi xe dễ','Nên đi buổi sáng'],notes:['Đông cuối tuần'],receipt:false},
+const newR=()=>({pid:null,step:1,photos:2,rate:{c:5,p:4,s:3,e:5},spend:'45000',text:'',tips:['Gửi xe dễ','Nên đi buổi sáng'],notes:['Đông cuối tuần'],receipt:false});
+const mkTrips=()=>[
+ {id:'t1',name:'Cuối tuần ở Quận 1',s:'2026-12-12',e:'2026-12-13',ppl:2,bud:'500000',st:'up',plan:{sang:['po','db'],chieu:['bt','c42'],toi:['vk']},notes:{po:'Đến trước 9h để chụp ảnh sảnh, mang theo tiền lẻ gửi xe.',vk:'Đặt bàn trước 18h30, mang tiền mặt.'}},
+ {id:'t2',name:'Đêm ăn vặt Quận 4',s:'2026-10-24',e:'2026-10-24',ppl:3,bud:'300000',st:'past',plan:{sang:[],chieu:['bt'],toi:['vk']},notes:{vk:'Quán ốc đầu phố đông nhất, nên đi sớm.'}},
+ {id:'t3',name:'Dạo Thủ Thiêm cùng gia đình',s:'2026-10-02',e:'2026-10-02',ppl:4,bud:'400000',st:'past',plan:{sang:['tt'],chieu:['db'],toi:[]},notes:{}}];
+const curT=o=>o.trips.find(t=>t.id===o.tid);
+const fresh=()=>({mode:S0.mode,screen:'home',pid:'po',user:false,saved:['db','bt','vk','tt','po','c42'],trips:mkTrips(),tid:'t1',tnd:'',nt:null,
+ get plan(){return curT(this).plan},get notes(){return curT(this).notes},dist:null,chips:{chill:1,u100:1},verified:true,view:'map',sel:'tt',q:null,tab:'plan',off:false,modal:null,after:null,prev:'home',
+ R:newR(),
  rev:[{n:'Bưu điện Trung tâm Sài Gòn',d:'12/10/2026',s:'ok'},{n:'Phố ẩm thực Vĩnh Khánh',d:'05/10/2026',s:'wait'},{n:'Chợ Bến Thành',d:'28/09/2026',s:'rm'}],posted:9,email:''});
 const S0={mode:'web'};let S=fresh();
 const isA=()=>S.mode==='app';
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
+const qv=()=>S.q==null?(LANG==='en'?'riverside café':'quán cà phê view sông'):S.q;
+function toast(t){const e=$('#toast');e.textContent=tr(t);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
 const planned=()=>SL.flatMap(s=>S.plan[s[0]]);
 const phs=(id,i=0)=>`--g:${G[id]};--im:var(--im-${id}-${i});--lb:var(--lb-${id}-${i},'Ảnh minh họa')`;
 const ph=(id,x='',i=0,st='')=>`<div class="ph ${x}" style="${phs(id,i)};${st}"></div>`;
@@ -246,15 +280,28 @@ function badge(p){return `<span class="bd ${p.b[1]}">${p.b[0]}</span>`}
 function rate(p,sm){return p.c?`<div class="rt">${sm?`<span class="st">★</span>`:stars(p.r)}<span>${String(p.r).replace('.',',')} (${p.c})</span></div>`:`<small>Chưa có đánh giá</small>`}
 function pcard(id,row){const p=P[id],sv=S.saved.includes(id);
  return `<div class="card pc ${row?'row':''}" data-a="noop">${row?ph(id):''}${row?'':`<div class="ph" style="${phs(id)}"><span class="tg ${id==='c42'?'ref':''}">${p.tag}</span><b class="sv" data-a="save:${id}">${sv?'Đã lưu':'Lưu'}</b></div>`}<div class="pb"><h3 data-a="open:${id}">${p.n}</h3><small>${p.d}</small>${rate(p,row)}<div class="pr"><b>${pr(p.cost)}</b>${row?`<b class="sv" data-a="save:${id}" style="font-size:13px">${sv?'Đã lưu':'Lưu'}</b>`:badge(p)}</div>${row?`<div>${badge(p)}</div>`:''}</div></div>`}
+const FL={vi:'<svg class="fl" viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ffeb00" points="15,4 16.76,9.42 22.46,9.42 17.85,12.77 19.61,18.19 15,14.84 10.39,18.19 12.15,12.77 7.54,9.42 13.24,9.42"/></svg>',
+en:'<svg class="fl" viewBox="0 0 60 30" preserveAspectRatio="none"><clipPath id="fa"><path d="M0 0h60v30H0z"/></clipPath><clipPath id="fb"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fa)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#fb)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></g></svg>'};
+const langSw=sm=>`<div class="lang ${sm?'sm':''}" role="group" aria-label="Language">${['vi','en'].map(l=>`<button class="${LANG===l?'on':''}" data-a="lang:${l}" title="${l==='vi'?'Tiếng Việt':'English'}">${FL[l]}${l.toUpperCase()}</button>`).join('')}</div>`;
+const fd=(iso,short)=>{const [y,m,d]=iso.split('-');return short?d+'/'+m:d+'/'+m+'/'+y};
+const tripSub=t=>`${fd(t.s)}${t.e!==t.s?' – '+fd(t.e):''} · ${t.ppl} người · Ngân sách ${fm(t.bud)}đ`;
+const tripCnt=t=>SL.reduce((a,x)=>a+t.plan[x[0]].length,0);
+const noteHtml=i=>{const n=S.notes[i];return n?`<div class="tn" data-a="tnote:${i}">${ic('pen',14)}<span class="nt">${esc(n)}</span></div>`:`<button class="tn add" data-a="tnote:${i}">${ic('pen',14)}<span>Thêm ghi chú</span></button>`};
+const QN=[['Đặt bàn trước','Book a table ahead'],['Mang tiền mặt','Bring cash'],['Đến sớm tránh đông','Arrive early to avoid crowds'],['Mang theo áo mưa','Bring a raincoat'],['Chụp ảnh đẹp ở đây','Great photo spot']];
+const shell=inner=>isA()?`<div class="sheet" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button>${inner}</div></div>`:`<div class="ov" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button>${inner}</div></div>`;
+function noteBody(){const id=S.modal.pid,p=P[id],has=!!S.notes[id];
+ return `<h3 style="font-size:22px">Ghi chú địa điểm</h3><div style="display:flex;gap:12px;align-items:center">${ph(id,'',0,'width:48px;height:48px;border-radius:10px')}<div><b>${p.n}</b><small style="display:block;color:var(--mu)">${esc(curT(S).name)}</small></div></div><label class="lbl" for="tn-t">Ghi chú của bạn</label><textarea class="fld" id="tn-t" rows="5" maxlength="300" placeholder="Ví dụ: đến trước 9h, gửi xe bên hông, nhớ mang tiền mặt…" style="resize:none;border-radius:16px">${esc(S.tnd)}</textarea><div id="tn-c" style="color:var(--mu);font-size:11px;text-align:right;margin-top:4px">${S.tnd.length}/300</div><span class="lbl">Gợi ý nhanh</span><div class="chips">${QN.map((q,k)=>`<button class="chip" data-a="tnchip:${k}">${q[0]}</button>`).join('')}</div><div class="fo" style="margin-top:22px">${has?`<button class="btn b2" data-a="tndel" style="color:var(--rd)">Xóa ghi chú</button>`:'<span></span>'}<button class="btn b1" data-a="tnsave">Lưu ghi chú</button></div>`}
+function ntBody(){const n=S.nt;
+ return `<h3 style="font-size:22px">Tạo chuyến mới</h3><p>Đặt tên và thông tin cơ bản, bạn có thể thêm địa điểm sau.</p><label class="lbl" for="nt-n">Tên chuyến</label><input class="fld" id="nt-n" maxlength="60" placeholder="Ví dụ: Cuối tuần ở Quận 3" value="${esc(n.name)}">${n.err===1?`<div class="err">Hãy đặt tên cho chuyến đi.</div>`:''}<div class="mrow"><div><label class="lbl" for="nt-s">Ngày đi</label><input class="fld" type="date" id="nt-s" value="${n.s}"></div><div><label class="lbl" for="nt-e">Ngày về</label><input class="fld" type="date" id="nt-e" value="${n.e}"></div></div>${n.err===2?`<div class="err">Ngày về phải sau hoặc trùng ngày đi.</div>`:''}<div class="mrow"><div><label class="lbl" for="nt-p">Số người</label><input class="fld" type="number" min="1" max="20" id="nt-p" value="${n.ppl}"></div><div><label class="lbl" for="nt-b">Ngân sách (đ)</label><input class="fld" id="nt-b" inputmode="numeric" value="${fm(n.bud)}"></div></div><span class="lbl">Bắt đầu từ</span><div class="chips"><button class="chip sel ${n.copy?'':'on'}" data-a="ntcopy:0">Chuyến trống</button><button class="chip sel ${n.copy?'on':''}" data-a="ntcopy:1">Sao chép chuyến đang xem</button></div><div class="fo" style="margin-top:22px"><button class="btn b2" data-a="closem">Hủy</button><button class="btn b1" data-a="mktrip">Tạo chuyến</button></div>`}
 /* ---------- views ---------- */
 function home(){
  const feat=['po','vk','tt','c42'].filter(i=>!S.dist||P[i].d===S.dist);
  const dist=`<h2 style="margin:${isA()?'22px 0 12px':'0 0 16px'}">Khu vực</h2><div class="chips">${DIST.map(d=>`<button class="chip sel ${S.dist===d?'on':''}" data-a="dist:${d}" style="${isA()?'':'height:40px'}">${d}</button>`).join('')}</div>`;
  const list=feat.length?feat.map((i,k)=>isA()?pcard(i,k>0):pcard(i)).join(''):`<p style="color:var(--mu);padding:20px 0">Chưa có địa điểm nổi bật ở khu vực này.</p>`;
  const cta=`<div class="cta"><div><b>Vừa ghé một nơi? Chia sẻ trong 90 giây.</b><span>Ảnh thật, chi phí thực tế và một vài dòng nhận xét là đủ.</span></div><button class="btn b2" data-a="write:po">${isA()?ic('pen',18):''} Viết đánh giá</button></div>`;
- const chips=`<div class="chips" style="margin-top:${isA()?14:22}px">${['Chill','Phiêu lưu','Ăn uống','Dưới 200.000đ','Gần tôi'].map((c,i)=>`<button class="chip ${i===0?'on':''}" data-a="chip">${c}</button>`).join('')}</div>`;
- const sb=`<div class="sb">${isA()?ic('compass',20).replace('compass',''):''}<input id="hq" placeholder="Địa điểm, quận, trải nghiệm…"><button class="btn b1" data-a="homesearch" style="${isA()?'width:36px;height:36px;padding:0':'height:48px;width:124px'}">${isA()?ic('arr',18):'Tìm kiếm'}</button></div>`;
- if(isA())return `<div class="ahero"><div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">${ic('bag',28)}Dạo</span><span style="color:var(--pd);font-weight:600">TP.HCM ⌄</span></div><div class="kick">MỘT CHÚT ĐI, MỘT CHÚT VUI</div><div class="h1">Đi đâu hôm nay ở TP.HCM?</div><div style="margin-top:18px">${sb}</div>${chips}</div><div class="pad">${dist}<div style="display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 4px"><h2>Nổi bật tuần này</h2><span style="color:var(--p);font-weight:600;font-size:13px">Tất cả →</span></div><div class="big1">${list}</div><div style="margin:22px 0">${cta}</div></div>`;
+ const chips=`<div class="chips" style="margin-top:${isA()?14:22}px">${['Chill','Phiêu lưu','Ăn uống','Dưới 200.000đ','Gần tôi'].map((c,i)=>`<button class="chip ${(S.hc==null?0:S.hc)===i?'on':''}" data-a="hchip:${i}">${c}</button>`).join('')}</div>`;
+ const sb=`<div class="sb">${isA()?ic('compass',20).replace('compass',''):''}<input id="hq" placeholder="Địa điểm, quận, trải nghiệm…" value="${esc(S.hq||'')}"><button class="btn b1" data-a="homesearch" style="${isA()?'width:36px;height:36px;padding:0':'height:48px;width:124px'}">${isA()?ic('arr',18):'Tìm kiếm'}</button></div>`;
+ if(isA())return `<div class="ahero"><div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">${ic('bag',28)}Dạo</span><span style="display:flex;gap:10px;align-items:center">${langSw(true)}<span style="color:var(--pd);font-weight:600">TP.HCM ⌄</span></span></div><div class="kick">MỘT CHÚT ĐI, MỘT CHÚT VUI</div><div class="h1">Đi đâu hôm nay ở TP.HCM?</div><div style="margin-top:18px">${sb}</div>${chips}</div><div class="pad">${dist}<div style="display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 4px"><h2>Nổi bật tuần này</h2><span style="color:var(--p);font-weight:600;font-size:13px">Tất cả →</span></div><div class="big1">${list}</div><div style="margin:22px 0">${cta}</div></div>`;
  return `<section class="hero"><div class="wrap hg"><div><div class="h1">Đi đâu hôm nay<br>ở Sài Gòn?</div><p style="color:var(--mu);font-size:18px;line-height:28px;margin:24px 0 36px;max-width:560px">Địa điểm có đánh giá từ người đã thật sự đến, kèm chi phí thực tế và ảnh thật.</p>${sb}${chips}</div><div class="hi ph" style="${phs('po')}"><div class="fl"><b style="font-size:14px">Bưu điện Trung tâm Sài Gòn</b><div class="rt" style="margin-top:8px">${stars(5)} <span style="color:var(--gr);margin-left:14px">4,7 · Đáng tin</span></div></div></div></div></section><div class="wrap" style="padding-top:40px;padding-bottom:40px">${dist}<h2 style="margin:36px 0 18px">Nổi bật tuần này</h2><div class="grid4">${list}</div><div style="margin-top:36px">${cta}</div></div>`}
 function results(){return ['tt','po','c42'].filter(i=>!(S.verified&&P[i].c===0)&&!(i!=='c42'&&false))}
 function mapEl(){const pos={tt:[27,32,'4,3'],po:[52,52,'4,7'],c42:[78,30,'Café42']},rs=results();
@@ -266,36 +313,39 @@ function search(){
  const tg=`<div class="tgl" data-a="ver"><span class="sw ${S.verified?'on':''}"></span><span style="font-weight:500">Chỉ đánh giá đã xác minh</span></div>`;
  const hidden=S.verified&&results().length<3?`<small style="color:var(--mu);display:block;margin-top:10px">Đang ẩn 1 nơi chưa có đánh giá. Tắt bộ lọc để xem.</small>`:'';
  const note=`<p style="color:var(--mu);font-size:12px;margin-top:20px">Dạo đang có dữ liệu ở TP.HCM. Địa điểm ngoài khu vực sẽ chưa hiển thị.</p>`;
- const sq=`<div class="sb" style="box-shadow:none;border:1px solid var(--ln);padding:6px 8px 6px 20px;height:${isA()?54:56}px">${isA()?ic('compass',18):''}<input id="sq" value="${esc(S.q)}"><button class="btn" data-a="dosearch" style="color:var(--p);height:36px;padding:0 12px;${isA()?'':'background:var(--p);color:#fff'}">${isA()?'Tìm':'Tìm'}</button></div>`;
+ const sq=`<div class="sb" style="box-shadow:none;border:1px solid var(--ln);padding:6px 8px 6px 20px;height:${isA()?54:56}px">${isA()?ic('compass',18):''}<input id="sq" value="${esc(qv())}"><button class="btn" data-a="dosearch" style="color:var(--p);height:36px;padding:0 12px;${isA()?'':'background:var(--p);color:#fff'}">${isA()?'Tìm':'Tìm'}</button></div>`;
  const segm=`<div class="seg"><button class="${S.view==='list'?'on':''}" data-a="view:list">Danh sách</button><button class="${S.view==='map'?'on':''}" data-a="view:map">Bản đồ</button></div>`;
- if(isA())return `<div class="atop" style="padding-left:20px"><span data-a="go:home">${ic('back',22)}</span>Tìm kiếm &amp; bản đồ</div><div class="pad">${sq}${chips}<div class="pr" style="margin:6px 0 14px">${tg.replace('<span style','<span style')}</div><div class="pr">${segm}<span style="color:var(--p)">${ic('sliders',22)}</span></div><div style="margin-top:14px">${S.view==='map'?mapEl():''}</div><div class="pr" style="margin:14px 0 0"><b>${rs.length} kết quả gần Quận 1</b><span style="color:var(--p);font-weight:600;font-size:13px">Gần nhất ↓</span></div>${cards}${hidden}<div class="ai">${ic('pin',18)}<span>Dạo đang có dữ liệu ở TP.HCM. Địa điểm ngoài khu vực sẽ chưa hiển thị.</span></div></div>`;
- return `<div class="wrap" style="padding-top:24px;padding-bottom:40px"><div class="sp" style="display:grid;grid-template-columns:480px 1fr;gap:32px"><div>${sq}${chips}<div style="display:flex;gap:28px;align-items:center">${segm}${tg}</div><small style="display:block;color:var(--mu);margin:20px 0 0">${rs.length} kết quả gần Quận 1</small>${cards}${hidden}${note}</div>${S.view==='list'?`<div class="card" style="padding:24px;color:var(--mu)">Đang xem dạng danh sách. Chọn “Bản đồ” để xem vị trí.</div>`:mapEl()}</div></div>`}
+ if(isA())return `<div class="atop" style="padding-left:20px"><span data-a="go:home">${ic('back',22)}</span>Tìm kiếm &amp; bản đồ<span style="margin-left:auto">${langSw(true)}</span></div><div class="pad">${sq}${chips}<div class="pr" style="margin:6px 0 14px">${tg.replace('<span style','<span style')}</div><div class="pr">${segm}<span style="color:var(--p)">${ic('sliders',22)}</span></div><div style="margin-top:14px">${S.view==='map'?mapEl():''}</div><div class="pr" style="margin:14px 0 0"><b>${rs.length} kết quả gần Quận 1</b><span style="color:var(--p);font-weight:600;font-size:13px">Gần nhất ↓</span></div>${cards}${hidden}<div class="ai">${ic('pin',18)}<span>Dạo đang có dữ liệu ở TP.HCM. Địa điểm ngoài khu vực sẽ chưa hiển thị.</span></div></div>`;
+ return `<div class="wrap" style="padding-top:24px;padding-bottom:40px"><div class="sp" style="display:grid;grid-template-columns:480px 1fr;gap:32px"><div>${sq}${chips}<div style="display:flex;gap:28px;align-items:center">${segm}${tg}</div><small style="display:block;color:var(--mu);margin:20px 0 0">${rs.length} kết quả gần Quận 1</small>${cards}${hidden}${note}</div>${S.view==='list'?`<div class="card" style="padding:32px;color:var(--mu);align-self:start">Đang xem dạng danh sách. Chọn “Bản đồ” để xem vị trí các địa điểm.</div>`:mapEl()}</div></div>`}
 function detail(){const id=S.pid,p=P[id],has=p.c>0,sv=S.saved.includes(id);
  const trust=has?`<small style="color:var(--mu)">Điểm tin cậy</small><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="big">4,7</span>${stars(5)}${badge(p)}</div><small style="color:var(--mu)">312 đánh giá, 218 xác minh Đã đến</small><hr style="border:0;border-top:1px solid var(--ln)"><b>Chi phí</b><div style="display:flex;justify-content:space-between;gap:10px"><div><small style="color:var(--mu)">Tham khảo</small><div><b>Miễn phí</b></div></div><div><small style="color:var(--mu)">Thực chi từ cộng đồng</small><div style="color:var(--pd)"><b>Trung bình 45.000đ</b></div></div></div>`
  :`<span class="bd a" style="align-self:flex-start;background:#fef3c7;color:#6b4a07">Thông tin tham khảo</span><div style="font-size:26px;font-weight:700">Chưa có đánh giá</div><p style="color:var(--mu);font-size:13px">Dạo không hiển thị điểm sao khi chưa có người đã đến chia sẻ. Thông tin bên dưới lấy từ nguồn tham khảo.</p><hr style="border:0;border-top:1px solid var(--ln)"><b>Chi phí</b><div style="display:flex;justify-content:space-between;gap:10px"><div><small style="color:var(--mu)">Tham khảo</small><div><b>~65.000đ</b></div></div><div><small style="color:var(--mu)">Thực chi từ cộng đồng</small><div style="color:var(--mu)"><b>Chưa có dữ liệu</b></div></div></div>`;
- const acts=`<button class="btn b1" data-a="write:${id}" style="width:100%">${ic('pen',18)} ${has?'Viết đánh giá':'Viết đánh giá'}</button><button class="btn b3" data-a="addtrip:${id}" style="width:100%">${sv?'Đã trong Đã lưu':'+ Thêm vào chuyến đi'}</button>`;
+ const acts=`<button class="btn b1" data-a="write:${id}" style="width:100%">${ic('pen',18)} ${has?'Viết đánh giá':'Viết đánh giá'}</button><button class="btn b3" data-a="addtrip:${id}" style="width:100%">+ Thêm vào chuyến đi</button>`;
  const revs=has?REV.map(r=>`<div class="card rv"><div class="rvh"><span class="av" style="background:${r.col}">${r.n[0]}</span><div style="flex:1"><b>${r.n}</b><div style="margin-top:4px">${r.tags.map(t=>`<span class="bd g" style="margin-right:6px">${t}</span>`).join('')}</div></div><small style="color:var(--mu)">${r.dt}</small></div><div class="rt" style="margin-top:12px">${stars(r.s)}<b style="color:var(--pd)">Thực chi: ${r.sp}</b></div><p style="margin:10px 0">${r.t}</p><div class="th">${ph('po','',1)}${ph('po','',2)}</div><div style="text-align:right"><small style="color:var(--mu);cursor:pointer" data-a="toast:Đã gửi báo cáo cho quản trị viên">Báo cáo</small></div></div>`).join('')
  :`<div class="card" style="border-style:dashed;padding:34px 20px;text-align:center"><div style="font-size:18px;font-weight:700">Chưa ai chia sẻ về nơi này</div><p style="color:var(--mu);margin:8px 0 16px;font-size:13px">Bạn đã đến đây? Ảnh thật và chi phí thực tế sẽ giúp người sau quyết định dễ hơn.</p><button class="btn b1" data-a="write:${id}">Trở thành người đánh giá đầu tiên</button></div>`;
  const tiles=`<div class="${isA()?'card':'tiles'}" style="${isA()?'padding:6px 16px;margin-top:14px':''}">${[['Giờ mở cửa',p.hrs],['Mức giá',p.lv],['Thời gian ghé',p.tm]].map(([a,b])=>isA()?`<div class="pr" style="padding:10px 0"><span style="color:var(--mu)">${a}</span><b>${b}</b></div>`:`<div class="card tile"><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
  const mini=`<div class="map" style="height:${isA()?150:100}px;border-radius:${isA()?20:14}px"><div class="pk"></div><div class="rd1" style="left:0;right:0;top:50%;height:8px"></div><div class="rd2" style="top:0;bottom:0;left:45%;width:8px"></div><div class="pin on" style="left:60%;top:45%"></div></div>`;
- if(isA())return `<div class="atop" style="position:absolute;top:0;z-index:3;width:100%;height:112px;padding-top:56px;background:linear-gradient(#000a,#0000);color:#fff"><span data-a="back" style="color:#fff">${ic('back',22)}</span><span style="flex:1;text-align:center">Chi tiết địa điểm</span><span data-a="toast:Đã sao chép liên kết" style="color:#fff;font-size:14px">Chia sẻ</span></div>${ph(id,'',0,'height:300px')}`+`<div class="pad" style="padding-top:16px">${has?'':'<span class="bd a" style="background:#fef3c7;color:#6b4a07">Thông tin tham khảo</span>'}<div class="h1" style="font-size:30px;line-height:38px;margin:10px 0">${p.n}</div><div style="color:var(--mu);display:flex;gap:6px;align-items:center">${ic('pin',16)} ${p.sub}</div><div style="display:flex;gap:10px;margin:16px 0"><button class="btn b3" data-a="save:${id}" style="flex:1">${sv?'Đã lưu':'Lưu'}</button><button class="btn b3" data-a="addtrip:${id}" style="flex:2">+ Thêm vào chuyến đi</button></div><div class="card side" style="box-shadow:none">${trust}<button class="btn b1" data-a="write:${id}">${ic('pen',18)} Viết đánh giá</button></div><h2 style="margin:22px 0 8px">Giới thiệu</h2><p style="color:var(--mu);line-height:1.6">${p.intro}</p>${tiles}<div style="margin-top:14px">${mini}</div><h2 style="margin:22px 0 12px">Đánh giá từ người đã đến</h2>${revs}${has?`<button class="btn b3" style="width:100%;margin:6px 0 24px" data-a="toast:Danh sách đầy đủ chưa có trong thiết kế">Xem tất cả cả 312 đánh giá</button>`.replace('cả cả','cả'):''}</div>`;
+ if(isA())return `<div class="atop" style="position:absolute;top:0;z-index:3;width:100%;height:112px;padding-top:56px;background:linear-gradient(#000a,#0000);color:#fff"><span data-a="back" style="color:#fff">${ic('back',22)}</span><span style="flex:1;text-align:center">Chi tiết địa điểm</span><span data-a="toast:Đã sao chép liên kết" style="color:#fff;font-size:14px">Chia sẻ</span></div>${ph(id,'',0,'height:300px')}`+`<div class="pad" style="padding-top:16px">${has?'':'<span class="bd a" style="background:#fef3c7;color:#6b4a07">Thông tin tham khảo</span>'}<div class="h1" style="font-size:30px;line-height:38px;margin:10px 0">${p.n}</div><div style="color:var(--mu);display:flex;gap:6px;align-items:center">${ic('pin',16)} ${p.sub}</div><div style="display:flex;gap:10px;margin:16px 0"><button class="btn b3" data-a="save:${id}" style="flex:1">${sv?'Đã lưu':'Lưu'}</button><button class="btn b3" data-a="addtrip:${id}" style="flex:2">+ Thêm vào chuyến đi</button></div><div class="card side" style="box-shadow:none">${trust}<button class="btn b1" data-a="write:${id}">${ic('pen',18)} Viết đánh giá</button></div><h2 style="margin:22px 0 8px">Giới thiệu</h2><p style="color:var(--mu);line-height:1.6">${p.intro}</p>${tiles}<div style="margin-top:14px">${mini}</div><h2 style="margin:22px 0 12px">Đánh giá từ người đã đến</h2>${revs}${has?`<button class="btn b3" style="width:100%;margin:6px 0 24px" data-a="toast:Danh sách đầy đủ chưa có trong thiết kế">Xem tất cả 312 đánh giá</button>`:''}</div>`;
  return `<div class="wrap" style="padding-bottom:50px"><div class="bc">Khám phá / ${p.d} / ${p.n}</div><div class="pr" style="align-items:flex-start"><div><div class="h1" style="font-size:44px;line-height:54px">${p.n}</div><div style="color:var(--mu);margin-top:6px">${p.sub}</div></div><div style="display:flex;gap:10px"><button class="btn b2" data-a="toast:Đã sao chép liên kết">Chia sẻ</button><button class="btn b3" data-a="save:${id}">${sv?'Đã lưu':'Lưu'}</button></div></div><div class="dg" style="margin-top:24px"><div><div class="gal">${ph(id,'',0)}${ph(id,'',1)}${ph(id,'',2)}</div><h2 style="margin:36px 0 10px">Giới thiệu</h2><p style="color:var(--mu);line-height:1.6;margin-bottom:24px">${p.intro}</p>${tiles}<h2 style="margin:36px 0 16px">Đánh giá từ người đã đến</h2>${revs}</div><div class="card side">${trust}${acts}${mini}</div></div></div>`}
-function slotsHtml(){return SL.map(([k,n,t])=>`<div class="col" data-slot="${k}"><div class="pr" style="align-items:baseline"><h4>${n}</h4><small>${t}</small></div>${S.plan[k].map(i=>`<div class="ti" draggable="true" data-pid="${i}">${ph(i)}<div style="flex:1"><b>${P[i].n}</b><em>${pr(P[i].cost)}</em>${isA()?'':'<small>Kéo để đổi thứ tự</small>'}</div>${isA()?`<button class="mv" data-a="mv:${i}" title="Chuyển sang buổi kế tiếp">${ic('drag',20)}</button>`:''}<span class="x" data-a="rm:${i}">×</span></div>`).join('')}<button class="drop" data-a="pick:${k}">${isA()?'+ Thêm địa điểm vào '+n.toLowerCase():'Kéo địa điểm vào đây hoặc bấm để thêm'}</button></div>`).join('')}
-function savedHtml(){const pl=planned();return S.saved.map(i=>`<div class="ti" style="background:var(--bg)">${ph(i)}<div style="flex:1;align-self:center"><b>${P[i].n}</b><small>${P[i].d}, ${pr(P[i].cost)}</small></div>${pl.includes(i)?`<span style="color:var(--gr);align-self:center">${ic('check',18)}</span>`:`<button class="mv" data-a="slot:${i}" style="color:var(--p)">${ic('plus',22)}</button>`}</div>`).join('')}
-function trip(){const pl=planned(),known=pl.reduce((a,i)=>a+(P[i].cost||0),0),unk=pl.filter(i=>P[i].cost==null).length,h=Math.round(pl.length*1.4);
- const sum=`<div class="${isA()?'card':'card sum'}" style="${isA()?'padding:18px;margin:14px 0':''}"><div><small style="color:var(--mu)">Chi phí đã biết</small><b style="display:block;font-size:${isA()?34:26}px;color:${isA()?'var(--pd)':'inherit'};margin:4px 0 ${isA()?10:0}px">${fm(known)}đ</b></div><div style="${isA()?'display:flex;gap:40px':'display:contents'}"><div><small style="color:var(--mu);display:block">Chưa rõ giá</small><b style="font-size:${isA()?16:26}px">${unk} địa điểm</b></div><div><small style="color:var(--mu);display:block">Tổng thời gian</small><b style="font-size:${isA()?16:26}px">khoảng ${h} giờ</b></div></div></div>`;
+function slotsHtml(){return SL.map(([k,n,t])=>`<div class="col" data-slot="${k}"><div class="pr" style="align-items:baseline"><h4>${n}</h4><small>${t}</small></div>${S.plan[k].map(i=>`<div class="ti" draggable="${NATIVE}" data-pid="${i}">${ph(i)}<div style="flex:1"><b>${P[i].n}</b><em>${pr(P[i].cost)}</em>${isA()?'':'<small>Kéo để đổi buổi hoặc thứ tự</small>'}</div>${isA()?`<button class="mv" data-a="mv:${i}" title="Chuyển sang buổi kế tiếp">${ic('drag',20)}</button>`:''}<span class="x" data-a="rm:${i}">×</span>${noteHtml(i)}</div>`).join('')}<button class="drop" data-a="pick:${k}">${isA()?'+ Thêm địa điểm vào '+n.toLowerCase():'Kéo địa điểm vào đây hoặc bấm để thêm'}</button></div>`).join('')}
+function savedHtml(){const pl=planned();return S.saved.map(i=>`<div class="ti" draggable="${NATIVE}" data-pid="${i}" style="background:var(--bg)">${ph(i)}<div style="flex:1;align-self:center"><b>${P[i].n}</b><small>${P[i].d}, ${pr(P[i].cost)}</small></div>${pl.includes(i)?`<span style="color:var(--gr);align-self:center">${ic('check',18)}</span>`:`<button class="mv" data-a="slot:${i}" style="color:var(--p)">${ic('plus',22)}</button>`}</div>`).join('')}
+function trip(){const T=curT(S),pl=planned(),known=pl.reduce((a,i)=>a+(P[i].cost||0),0),unk=pl.filter(i=>P[i].cost==null).length,h=Math.round(pl.length*1.4),left=(+T.bud)-known,lt=(left<0?'-':'')+fm(Math.abs(left))+'đ',lc=left<0?'var(--rd)':'var(--gr)';
+ const strip=`<div class="tsw">${S.trips.map(t=>`<button class="tchip ${t.id===S.tid?'on':''}" data-a="tsw:${t.id}"><b>${esc(t.name)}</b><small><span>${fd(t.s,1)}${t.e!==t.s?' – '+fd(t.e,1):''}</span><span>·</span><span>${tripCnt(t)} địa điểm</span>${t.st==='past'?'<span class="bd" style="padding:2px 7px;font-size:10px">Đã đi</span>':'<span class="bd g" style="padding:2px 7px;font-size:10px">Sắp tới</span>'}</small></button>`).join('')}<button class="tchip new" data-a="newtrip">${ic('plus',16)}<span>Chuyến mới</span></button></div>`;
+ const a=isA();
+ const sum=a?`<div class="card" style="padding:18px;margin:14px 0"><div><small style="color:var(--mu)">Chi phí đã biết</small><b style="display:block;font-size:34px;color:var(--pd);margin:4px 0 10px">${fm(known)}đ</b></div><div style="display:flex;gap:26px;flex-wrap:wrap"><div><small style="color:var(--mu);display:block">Ngân sách còn lại</small><b style="font-size:16px;color:${lc}">${lt}</b></div><div><small style="color:var(--mu);display:block">Chưa rõ giá</small><b style="font-size:16px">${unk} địa điểm</b></div><div><small style="color:var(--mu);display:block">Tổng thời gian</small><b style="font-size:16px">khoảng ${h} giờ</b></div></div></div>`
+ :`<div class="card sum" style="gap:56px;flex-wrap:wrap"><div><small>Chi phí đã biết</small><b>${fm(known)}đ</b></div><div><small>Ngân sách còn lại</small><b style="color:${lc}">${lt}</b></div><div><small>Chưa rõ giá</small><b>${unk} địa điểm</b></div><div><small>Tổng thời gian</small><b>khoảng ${h} giờ</b></div></div>`;
  const off=`<div class="tgl" data-a="off"><small>Xem ngoại tuyến</small><span class="sw ${S.off?'on':''}" style="transform:scale(.8)"></span></div>`;
- if(isA())return `<div class="atop"><span style="flex:1;font-weight:500">Chuyến đi của bạn</span><span class="r" data-a="toast:Tạo chuyến mới chưa có trong thiết kế">Tạo mới</span></div><div class="pad"><div class="h1" style="font-size:30px;line-height:38px">Cuối tuần ở Quận 1</div><p style="color:var(--mu);margin:8px 0 14px;line-height:1.5;font-size:13px">Thứ 7 – Chủ nhật · 2 người<br>Ngân sách 500.000đ</p><div class="pr"><span style="color:var(--p);font-weight:600" data-a="toast:Đã sao chép liên kết chia sẻ">Chia sẻ</span>${off}</div>${sum}<div class="chips" style="margin-bottom:12px"><button class="chip ${S.tab==='plan'?'on':''}" data-a="tab:plan" style="height:40px">Lịch trình</button><button class="chip ${S.tab==='saved'?'on':''}" data-a="tab:saved" style="height:40px">Đã lưu (${S.saved.length})</button></div>${S.tab==='plan'?`<small style="color:var(--mu);display:block;margin-bottom:12px">Nhấn biểu tượng ⋮⋮ để chuyển buổi, hoặc nhấn giữ để kéo.</small>${slotsHtml()}`:`<h2>Đã lưu (${S.saved.length})</h2><small style="color:var(--mu)">Chạm + để chọn buổi và thêm vào lịch trình.</small>${savedHtml()}`}<button class="btn b3" data-a="go:home" style="width:100%;margin:14px 0 24px">${ic('compass',18)} Thêm từ Khám phá</button></div>`;
- return `<div class="wrap" style="padding-top:28px;padding-bottom:40px"><div class="pr" style="align-items:flex-start"><div><div class="h1" style="font-size:36px;line-height:44px">Cuối tuần ở Quận 1</div><div style="color:var(--mu);margin-top:6px">Thứ 7 – Chủ nhật, 2 người, ngân sách 500.000đ</div></div><div style="display:flex;gap:12px;align-items:center"><button class="btn b2" data-a="toast:Tạo chuyến mới chưa có trong thiết kế">Tạo chuyến mới</button><button class="btn b3" data-a="toast:Đã sao chép liên kết chia sẻ">Chia sẻ</button>${off}</div></div><div class="sl" style="margin-top:28px"><div class="card" style="padding:16px"><h4 style="font-size:18px">Đã lưu (${S.saved.length})</h4>${savedHtml()}<button class="btn b3" data-a="go:home" style="width:100%;margin-top:18px">Thêm từ Khám phá</button></div>${slotsHtml()}</div>${sum}</div>`}
-function passport(){const left=Math.max(0,5-S.posted+4),pct=Math.min(100,65+(S.posted-9)*15);
+ if(a)return `<div class="atop"><span style="flex:1;font-weight:500">Chuyến đi của bạn</span><span style="display:flex;gap:12px;align-items:center">${langSw(true)}<span class="r" style="margin-left:0" data-a="newtrip">+ Tạo mới</span></span></div><div class="pad"><div class="tsw" style="margin:0 -20px;padding:4px 20px 10px">${strip.slice(strip.indexOf('>')+1,-6)}</div><div class="h1" style="font-size:30px;line-height:38px;margin-top:6px">${esc(T.name)}</div><p style="color:var(--mu);margin:8px 0 14px;line-height:1.5;font-size:13px">${tripSub(T)}</p><div class="pr"><span style="color:var(--p);font-weight:600" data-a="toast:Đã sao chép liên kết chia sẻ">Chia sẻ</span>${off}</div>${sum}<div class="chips" style="margin-bottom:12px"><button class="chip ${S.tab==='plan'?'on':''}" data-a="tab:plan" style="height:40px">Lịch trình</button><button class="chip ${S.tab==='saved'?'on':''}" data-a="tab:saved" style="height:40px">Đã lưu (${S.saved.length})</button></div>${S.tab==='plan'?`<small style="color:var(--mu);display:block;margin-bottom:12px">Nhấn biểu tượng ⋮⋮ để chuyển buổi, hoặc nhấn giữ để kéo.</small>${slotsHtml()}`:`<h2>Đã lưu (${S.saved.length})</h2><small style="color:var(--mu)">Chạm + để chọn buổi và thêm vào lịch trình.</small>${savedHtml()}`}<button class="btn b3" data-a="go:home" style="width:100%;margin:14px 0 24px">${ic('compass',18)} Thêm từ Khám phá</button></div>`;
+ return `<div class="wrap" style="padding-top:28px;padding-bottom:40px">${strip}<div class="pr" style="align-items:flex-start;margin-top:10px"><div><div class="h1" style="font-size:36px;line-height:44px">${esc(T.name)}</div><div style="color:var(--mu);margin-top:6px">${tripSub(T)}</div></div><div style="display:flex;gap:12px;align-items:center"><button class="btn b2" data-a="newtrip">${ic('plus',16)} Tạo chuyến mới</button><button class="btn b3" data-a="toast:Đã sao chép liên kết chia sẻ">Chia sẻ</button>${off}</div></div><div class="sl" style="margin-top:28px"><div class="card" style="padding:16px"><h4 style="font-size:18px">Đã lưu (${S.saved.length})</h4>${savedHtml()}<button class="btn b3" data-a="go:home" style="width:100%;margin-top:18px">Thêm từ Khám phá</button></div>${slotsHtml()}</div>${sum}</div>`}
+function passport(){const pct=Math.min(100,65+(S.posted-9)*35),goal=S.posted>=10;
  const lbl={ok:['Đã đăng','g'],wait:['Đang chờ duyệt','a'],rm:['Đã gỡ','rd']};
- const head=`<div class="card pf" style="${isA()?'flex-direction:column;align-items:flex-start;background:var(--mint);border:0;padding:20px':''}"><div style="display:flex;gap:16px;align-items:center;width:100%"><span class="av" style="${isA()?'width:64px;height:64px;font-size:26px':''}">B</span><div style="flex:1"><div style="font-size:26px;font-weight:700">Phạm Quốc Bảo</div><span class="bd g">Cấp 2, Đã xác minh</span></div></div><div style="width:100%;${isA()?'':'margin-top:-6px'}"><div class="bar"><i style="width:${pct}%"></i></div><small style="color:var(--mu)">Còn ${Math.max(1,6-S.posted)} đánh giá hữu ích nữa để lên Đóng góp tin cậy</small></div><button class="btn b2" data-a="toast:Đã sao chép liên kết hộ chiếu" style="${isA()?'width:100%;border:0;background:none':''}">Chia sẻ hộ chiếu</button></div>`;
+ const head=`<div class="card pf" style="${isA()?'flex-direction:column;align-items:flex-start;background:var(--mint);border:0;padding:20px':''}"><div style="display:flex;gap:16px;align-items:center;width:100%"><span class="av" style="${isA()?'width:64px;height:64px;font-size:26px':''}">B</span><div style="flex:1"><div style="font-size:26px;font-weight:700">Phạm Quốc Bảo</div><span class="bd g">Cấp 2, Đã xác minh</span></div></div><div style="width:100%;${isA()?'':'margin-top:-6px'}"><div class="bar"><i style="width:${pct}%"></i></div><small style="color:var(--mu)">${goal?'Bạn đã đủ điều kiện lên Đóng góp tin cậy':'Còn 1 đánh giá hữu ích nữa để lên Đóng góp tin cậy'}</small></div><button class="btn b2" data-a="toast:Đã sao chép liên kết hộ chiếu" style="${isA()?'width:100%;border:0;background:none':''}">Chia sẻ hộ chiếu</button></div>`;
  const st=`<div class="stats">${[[14,'địa điểm đã đến'],[5,'quận đã ghé'],[S.posted,'đánh giá đã đăng'],['3 tuần','liên tiếp có hoạt động']].map(([a,b])=>`<div class="card stat"><b>${a}</b><small>${b}</small></div>`).join('')}</div>`;
  const dm=`<div class="card dc"><h2 style="font-size:18px;margin-bottom:16px">${isA()?'Bản đồ quận đã ghé':'Bản đồ quận đã ghé'}</h2><div class="chips">${ALLD.map(d=>`<span class="dchip ${VIS.includes(d)?'on':''}">${d}</span>`).join('')}</div></div>`;
  const sp=`<div class="card dc"><h2 style="font-size:18px">Bộ sưu tập tem</h2><div class="stamps">${[['Bưu điện',1],['Đức Bà',1],['Bến Thành',1],['Vĩnh Khánh',1],['Thủ Thiêm',0],['Landmark 81',0]].map(([n,o])=>`<div><div class="stamp ${o?'':'lk'}">${o?'★':ic('lock',20)}</div><span style="${o?'':'color:var(--mu)'}">${n}</span></div>`).join('')}</div></div>`;
  const hh=`<h2 style="margin:26px 0 12px">Huy hiệu</h2><div class="chips"><span class="bd a" style="padding:10px 16px;font-size:12px">Người tiên phong</span><span class="bd g" style="padding:10px 16px;font-size:12px;background:var(--mint);color:var(--pd)">Đã xác minh 10 lần Đã đến</span></div>`;
  const rv=`<h2 style="margin:26px 0 12px">Đánh giá gần đây</h2>${S.rev.map(r=>`<div class="card rl"><div><b>${r.n}</b><small>${r.d}</small></div><span class="bd ${lbl[r.s][1]}" style="padding:6px 14px">${lbl[r.s][0]}</span></div>`).join('')}<button class="btn b1" data-a="go:home" style="margin-top:10px;${isA()?'width:100%;height:52px':''}">${isA()?ic('compass',18)+' ':''}Khám phá tiếp</button>`;
- if(isA())return `<div class="atop"><span style="flex:1;font-weight:500">Hộ chiếu du lịch</span><span class="r" data-a="toast:Cài đặt chưa có trong thiết kế">Cài đặt</span></div><div class="pad" style="padding-bottom:20px">${head}${st}<div style="display:grid;gap:14px">${dm}${sp}</div>${hh}${rv}</div>`;
+ if(isA())return `<div class="atop"><span style="flex:1;font-weight:500">Hộ chiếu du lịch</span><span style="display:flex;gap:12px;align-items:center">${langSw(true)}<span class="r" style="margin-left:0" data-a="toast:Cài đặt chưa có trong thiết kế">Cài đặt</span></span></div><div class="pad" style="padding-bottom:20px">${head}${st}<div style="display:grid;gap:14px">${dm}${sp}</div>${hh}${rv}</div>`;
  return `<div class="wrap" style="padding-top:24px;padding-bottom:40px">${head}${st}<div class="two">${dm}${sp}</div>${hh}${rv}</div>`}
 function review(){const R=S.R,p=P[S.pid],a=isA();
  const hd=`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=R.step?'on':''}"></i>`).join('')}</div>`;
@@ -313,15 +363,17 @@ function loginBody(){const a=isA(),p=P[S.pid];return `${a?`<div class="logo" sty
 const TABS=[['home','Khám phá','compass'],['search','Bản đồ','map'],['trip','Chuyến đi','route'],['passport','Hộ chiếu','user']];
 const keyOf=()=>S.screen==='detail'?'detail':S.screen;
 function render(){
- S0.mode=S.mode;const root=$('#root'),old=root.querySelector('.scr,.site'),keep=old&&root.dataset.k===keyOf()+S.mode?old.scrollTop:0;
+ S0.mode=S.mode;const root=$('#root'),old=root.querySelector('.scr,.site'),same=root.dataset.k===keyOf()+S.mode,keep=same?(root.classList.contains('web')?root.scrollTop:(old?old.scrollTop:0)):0;
  $('#mw').classList.toggle('on',S.mode==='web');$('#ma').classList.toggle('on',S.mode==='app');
  let v={home,search,detail,trip,passport,review,done}[S.screen==='login'?'home':S.screen];
  if(S.screen==='login'&&isA()){v=()=>`<div class="atop"><span data-a="back">${ic('back',22)}</span><span style="flex:1">Đăng nhập</span></div><div class="pad">${loginBody()}</div>`}
  let h=v();
  const modal=S.modal;let mh='';
  if(modal&&modal.t==='login'&&!isA())mh=`<div class="ov" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button>${loginBody()}</div></div>`;
+ if(modal&&modal.t==='note')mh=shell(noteBody());
+ if(modal&&modal.t==='newtrip')mh=shell(ntBody());
  if(modal&&modal.t==='pick'){const sl=SL.find(s=>s[0]===modal.slot);const list=modal.pid?`<p>Chọn buổi cho <b>${P[modal.pid].n}</b></p>${SL.map(s=>`<button class="pickb" data-a="put:${modal.pid}:${s[0]}"><b>${s[1]}</b><small style="color:var(--mu)">${s[2]}</small></button>`).join('')}`:`<p>Chọn từ danh sách đã lưu để thêm vào buổi ${sl[1].toLowerCase()}</p>${S.saved.filter(i=>!planned().includes(i)).map(i=>`<button class="pickb" data-a="put:${i}:${modal.slot}">${ph(i)}<span><b>${P[i].n}</b><small style="display:block;color:var(--mu)">${P[i].d} · ${pr(P[i].cost)}</small></span></button>`).join('')||'<p style="margin-top:12px">Tất cả địa điểm đã lưu đều đã nằm trong lịch trình.</p>'}`;
-  mh=isA()?`<div class="sheet" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button><h3 style="font-size:20px">Thêm vào lịch trình</h3>${list}</div></div>`:`<div class="ov" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button><h3 style="font-size:22px">Thêm vào lịch trình</h3>${list}</div></div>`}
+  mh=isA()?`<div class="sheet" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button><h3 style="font-size:20px">Thêm vào lịch trình</h3><small style="color:var(--mu);display:block;margin:-6px 0 10px">${esc(curT(S).name)}</small>${list}</div></div>`:`<div class="ov" data-a="closem"><div class="md" data-a="noop"><button class="mx" data-a="closem">${ic('x',22)}</button><h3 style="font-size:22px">Thêm vào lịch trình</h3><small style="color:var(--mu);display:block;margin:-8px 0 10px">${esc(curT(S).name)}</small>${list}</div></div>`}
  if(isA()){
   const fullscreen=['detail','review','login','done'].includes(S.screen);
   const tabKey=S.screen==='detail'?S.prev:S.screen;
@@ -331,11 +383,12 @@ function render(){
  }else{
   root.className='web';
   const nk=S.screen==='detail'?'home':S.screen==='review'||S.screen==='done'?'home':S.screen;
-  const nv=[['home','Khám phá'],['search','Bản đồ'],['trip','Trip Board'],['passport','Passport']];
-  root.innerHTML=`<div class="site"><div class="nav"><span class="logo" data-a="go:home" style="cursor:pointer">${ic('bag',30)}Dạo</span><div class="links">${nv.map(([k,l])=>`<button class="${nk===k?'on':''}" data-a="go:${k}">${l}</button>`).join('')}</div><div class="nr">${S.user?`<span class="av">B</span><b style="font-size:13px">Quốc Bảo</b>`:`<button class="btn b2" data-a="opentlogin">Đăng nhập</button><button class="btn b1" data-a="opentlogin">Tham gia</button>`}</div></div>${h}</div>${mh}`;
+  const nv=[['home','Khám phá'],['search','Bản đồ'],['trip','Chuyến đi'],['passport','Hộ chiếu']];
+  root.innerHTML=`<div class="site"><div class="nav"><span class="logo" data-a="go:home" style="cursor:pointer">${ic('bag',30)}Dạo</span><div class="links">${nv.map(([k,l])=>`<button class="${nk===k?'on':''}" data-a="go:${k}">${l}</button>`).join('')}</div><div class="nr">${langSw()}${S.user?`<span class="av">B</span><b style="font-size:13px">Quốc Bảo</b>`:`<button class="btn b2" data-a="opentlogin">Đăng nhập</button><button class="btn b1" data-a="opentlogin">Tham gia</button>`}</div></div>${h}</div>${mh}`;
  }
  root.dataset.k=keyOf()+S.mode;
- const sc=root.querySelector('.scr,.site');if(sc)sc.scrollTop=keep;
+ trDom(root);document.documentElement.lang=LANG;document.title=tr('Dạo — Demo tương tác Web & App');
+ const sc=isA()?root.querySelector('.scr'):root;if(sc)sc.scrollTop=keep;
  fit();
 }
 const SIG='<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.5 6.5 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4" stroke="currentColor" opacity=".5" stroke-linecap="round"/></svg>';
@@ -347,25 +400,36 @@ function fit(){const pw=$('#pw'),dv=$('#dev');if(!pw){if(dv)dv.textContent='';re
  if(dv)dv.textContent=`iPhone 18 Pro Max · 440 × 956 pt · hiển thị ${Math.round(k*100)}%`}
 addEventListener('resize',fit);
 function nav(s,keepPrev){if(s==='detail'||S.screen!=='detail')S.prev=S.screen==='detail'?S.prev:S.screen;S.screen=s;S.modal=null}
-function needLogin(fn){if(S.user)return fn();S.after=fn;if(isA()){S.prev2=S.screen;S.screen='login'}else S.modal={t:'login'};render()}
+function needLogin(fn){if(S.user){fn();render();return}S.after=fn;if(isA()){S.prev2=S.screen;S.screen='login'}else S.modal={t:'login'};render()}
 function move(pid,slot){SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(i=>i!==pid));S.plan[slot].push(pid)}
 const A={
+ lang(v){LANG=v;render();toast(v==='en'?'Language: English':'Ngôn ngữ: Tiếng Việt')},
+ tsw(id){S.tid=id;S.tab='plan';render();if($('.scr'))$('.scr').scrollTop=0},
+ newtrip(){S.nt={name:'',s:'2026-12-12',e:'2026-12-13',ppl:2,bud:'500000',copy:0,err:0};S.modal={t:'newtrip'};render();setTimeout(()=>{const n=$('#nt-n');if(n)n.focus()},60)},
+ ntcopy(v){S.nt.copy=+v;render()},
+ mktrip(){const n=S.nt;n.name=n.name.trim();if(!n.name){n.err=1;render();return}if(!n.s||!n.e||n.e<n.s){n.err=2;render();return}
+  const src=curT(S),id='t'+Date.now(),plan=n.copy?JSON.parse(JSON.stringify(src.plan)):{sang:[],chieu:[],toi:[]},notes=n.copy?Object.assign({},src.notes):{};
+  S.trips.push({id,name:n.name,s:n.s,e:n.e,ppl:Math.max(1,+n.ppl||1),bud:n.bud||'0',st:'up',plan,notes});S.tid=id;S.tab='plan';S.modal=null;S.nt=null;render();if($('.scr'))$('.scr').scrollTop=0;if($('#root.web'))$('#root').scrollTop=0;toast('Đã tạo chuyến mới')},
+ tnote(id){const n0=S.notes[id]||'';S.tnd=(LANG==='en'&&EN[n0.trim()])||n0;S.modal={t:'note',pid:id};render();setTimeout(()=>{const t=$('#tn-t');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},60)},
+ tnchip(k){const t=QN[k][LANG==='en'?1:0];S.tnd=((S.tnd.trim()?S.tnd.trim()+'\n':'')+'• '+t).slice(0,300);render();setTimeout(()=>{const x=$('#tn-t');if(x)x.focus()},30)},
+ tnsave(){const v=S.tnd.trim(),id=S.modal.pid;if(v)S.notes[id]=v;else delete S.notes[id];S.modal=null;render();toast(v?'Đã lưu ghi chú':'Đã xóa ghi chú')},
+ tndel(){delete S.notes[S.modal.pid];S.modal=null;render();toast('Đã xóa ghi chú')},
  noop(){},mode(v){S.mode=v;render()},reset(){const m=S.mode;S=fresh();S.mode=m;render();toast('Đã đặt lại demo')},
  go(v){if((v==='trip'||v==='passport')&&!S.user){return needLogin(()=>{nav(v);render()})}nav(v);render();if($('.scr'))$('.scr').scrollTop=0;if($('#root.web'))$('#root').scrollTop=0},
  back(){if(S.screen==='login'){S.screen=S.prev2||'home';S.after=null}else S.screen=S.prev||'home';render()},
  opentlogin(){S.after=null;S.modal={t:'login'};render()},closem(){S.modal=null;render()},
  open(id){if(id==='po'||id==='c42'){S.pid=id;S.prev=S.screen==='detail'?S.prev:S.screen;S.screen='detail';render();$('#root').scrollTop=0;if($('.scr'))$('.scr').scrollTop=0}else toast('Màn chi tiết chỉ có thiết kế cho Bưu điện và Café 42')},
- save(id,_,t,e){e.stopPropagation();const i=S.saved.indexOf(id);if(i>-1){S.saved.splice(i,1);SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(x=>x!==id));toast('Đã bỏ lưu')}else{S.saved.push(id);toast('Đã lưu địa điểm')}render()},
+ save(id,_,t,e){e.stopPropagation();const i=S.saved.indexOf(id);if(i>-1){S.saved.splice(i,1);SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(x=>x!==id));delete S.notes[id];toast('Đã bỏ lưu')}else{S.saved.push(id);toast('Đã lưu địa điểm')}render()},
  addtrip(id){if(!S.saved.includes(id))S.saved.push(id);S.modal={t:'pick',pid:id};render()},
- dist(d){S.dist=S.dist===d?null:d;render()},chip(_,__,t){t.classList.toggle('on')},
- homesearch(){const q=$('#hq').value.trim();if(q)S.q=q;S.prev=S.screen;S.screen='search';render()},
+ dist(d){S.dist=S.dist===d?null:d;render()},hchip(i){S.hc=+i;render()},
+ homesearch(){const q=($('#hq')||{value:''}).value.trim();if(q)S.q=q;S.hq='';S.prev=S.screen;S.screen='search';render()},
  dosearch(){S.q=$('#sq').value;render();toast('Đã cập nhật kết quả')},
  schip(k){S.chips[k]=S.chips[k]?0:1;render()},ver(){S.verified=!S.verified;render()},view(v){S.view=v;render()},sel(id,_,t,e){S.sel=id;render()},
- off(){S.off=!S.off;render()},tab(v){S.tab=v;render()},rm(id,_,t,e){e.stopPropagation();SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(x=>x!==id));render()},
+ off(){S.off=!S.off;render()},tab(v){S.tab=v;render()},rm(id,_,t,e){e.stopPropagation();SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(x=>x!==id));delete S.notes[id];render()},
  mv(id,_,t,e){e.stopPropagation();const cur=SL.findIndex(s=>S.plan[s[0]].includes(id));move(id,SL[(cur+1)%3][0]);render()},
  pick(slot){S.modal={t:'pick',slot};render()},slot(id){S.modal={t:'pick',pid:id};render()},
  put(id,slot){move(id,slot);S.modal=null;render();toast('Đã thêm vào lịch trình')},
- write(id){S.pid=id;S.R.step=1;S.prev=S.screen==='detail'?'detail':S.screen;S.back2=S.screen;S.screen='review';render();$('#root').scrollTop=0;if($('.scr'))$('.scr').scrollTop=0},
+ write(id){if(S.R.pid!==id){S.R=newR();S.R.pid=id}S.pid=id;S.back2=S.screen;S.screen='review';render();$('#root').scrollTop=0;if($('.scr'))$('.scr').scrollTop=0},
  exit(){S.screen=S.back2||'home';render();toast('Đã lưu bản nháp đánh giá')},
  addph(){S.R.photos=Math.min(6,S.R.photos+1);render()},rmph(){S.R.photos=Math.max(0,S.R.photos-1);render()},rcpt(){S.R.receipt=!S.R.receipt;render()},
  star(k,i){S.R.rate[k]=+i;render()},
@@ -373,19 +437,66 @@ const A={
  mic(){S.R.text=(S.R.text?S.R.text+' ':'')+'Nên đến buổi sáng, ít người và ánh sáng đẹp.';S.err=0;render()},
  next(){syncInputs();S.R.step++;render();if($('.scr'))$('.scr').scrollTop=0},prev(){syncInputs();S.R.step--;render()},
  submit(){syncInputs();if(S.R.text.trim().length<5){S.err=1;render();return}S.err=0;needLogin(finishReview)},
- login(m){if(m==='e'){const v=($('#em')||{}).value||'';S.email=v;if(!/.+@.+\..+/.test(v)){S.emErr=1;render();return}}S.emErr=0;S.user=true;S.modal=null;const f=S.after;S.after=null;toast('Đăng nhập thành công · bản nháp được giữ nguyên');f?f():(S.screen=S.prev2||'home');render()},
+ login(m){if(m==='e'){const v=($('#em')||{}).value||'';S.email=v;if(!/.+@.+\..+/.test(v)){S.emErr=1;render();return}}S.emErr=0;S.user=true;S.modal=null;const f=S.after;S.after=null;toast('Đăng nhập thành công · bản nháp được giữ nguyên');if(f)f();else if(isA()&&S.screen==='login')S.screen=S.prev2||'home';render()},
  toast(t){toast(t)}
 };
-function finishReview(){S.rev.unshift({n:P[S.pid].n,d:'03/11/2026',s:'wait'});S.posted++;S.R={step:1,photos:2,rate:{c:5,p:4,s:3,e:5},spend:'45000',text:'',tips:['Gửi xe dễ','Nên đi buổi sáng'],notes:['Đông cuối tuần'],receipt:false};S.screen='done';S.modal=null}
+function finishReview(){S.rev.unshift({n:P[S.pid].n,d:new Date().toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}),s:'wait'});S.posted++;S.R=newR();S.screen='done';S.modal=null}
+function keepInputs(){const q=$('#sq'),h=$('#hq');if(q&&q.value!==qv())S.q=q.value;if(h&&h.value.trim())S.hq=h.value}
 function syncInputs(){const t=$('#rt'),s=$('#sp');if(t)S.R.text=t.value;if(s)S.R.spend=s.value.replace(/\D/g,'')||'0'}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v,w]=t.dataset.a.split(':');if(a==='noop'&&t.classList.contains('card'))return;if(a==='noop'){e.stopPropagation();return}if(A[a]){const r=A[a](v,w,t,e)}});
+document.addEventListener('click',e=>{if(Date.now()-lastTouch<500)return;const t=e.target.closest('[data-a]');if(!t)return;const pp=t.dataset.a.split(':');const a=pp[0],w=pp[2];let v=pp[1];if(a==='toast')v=pp.slice(1).join(':');keepInputs();if(a==='noop'&&t.classList.contains('card'))return;if(a==='noop'){e.stopPropagation();return}if(A[a]){const r=A[a](v,w,t,e)}});
 document.addEventListener('input',e=>{if(e.target.id==='rt')S.R.text=e.target.value;if(e.target.id==='sp'){const d=e.target.value.replace(/\D/g,'');S.R.spend=d;e.target.value=fm(d)}if(e.target.id==='em')S.email=e.target.value});
-/* kéo thả (web) */
-let dragId=null;
-document.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('[data-pid]');if(t){dragId=t.dataset.pid;e.dataTransfer.setData('text/plain',dragId)}});
-document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('[data-slot]');if(c&&dragId){e.preventDefault();document.querySelectorAll('.col.ov').forEach(x=>x.classList.remove('ov'));c.classList.add('ov')}});
-document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('[data-slot]');if(c&&dragId){e.preventDefault();move(dragId,c.dataset.slot);dragId=null;render();toast('Đã đổi buổi')}});
-document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.col.ov').forEach(x=>x.classList.remove('ov'))});
+document.addEventListener('input',e=>{const id=e.target.id||'';
+ if(id==='tn-t'){S.tnd=e.target.value;const c=$('#tn-c');if(c)c.textContent=S.tnd.length+'/300'}
+ if(id.startsWith('nt-')&&S.nt){const v=e.target.value;if(id==='nt-n')S.nt.name=v;else if(id==='nt-s')S.nt.s=v;else if(id==='nt-e')S.nt.e=v;else if(id==='nt-p')S.nt.ppl=v;else if(id==='nt-b'){const d=v.replace(/\D/g,'');S.nt.bud=d;e.target.value=fm(d)}}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='hq')A.homesearch();else if(id==='sq')A.dosearch();else if(id==='em')A.login('e');else if(id==='nt-n')A.mktrip()});
+/* ---------- kéo thả: chuột (HTML5) + cảm ứng (nhấn giữ), sắp xếp được trong buổi ---------- */
+let drag=null,tch=null,lastTouch=0;
+function clearMarks(){document.querySelectorAll('.dz-over,.ins-b,.ins-a').forEach(x=>x.classList.remove('dz-over','ins-b','ins-a'))}
+function dropTarget(x,y,el){
+ if(!drag)return null;el=el||document.elementFromPoint(x,y);
+ const col=el&&el.closest&&el.closest('[data-slot]');if(!col)return null;
+ const it=el.closest('[data-pid]');let ref=null,before=true;
+ if(it&&col.contains(it)&&it.dataset.pid!==drag.id){const r=it.getBoundingClientRect();before=y<r.top+r.height/2;ref=it.dataset.pid}
+ return{col,slot:col.dataset.slot,it:ref?it:null,ref,before}}
+function mark(t){clearMarks();if(!t)return;t.col.classList.add('dz-over');if(t.it)t.it.classList.add(t.before?'ins-b':'ins-a')}
+function place(id,slot,ref,before){
+ SL.forEach(s=>S.plan[s[0]]=S.plan[s[0]].filter(i=>i!==id));
+ const arr=S.plan[slot],idx=ref?arr.indexOf(ref):-1;
+ if(idx<0)arr.push(id);else arr.splice(before?idx:idx+1,0,id)}
+function endDrag(){drag=null;clearMarks();document.querySelectorAll('.ti.dragging').forEach(x=>x.classList.remove('dragging'))}
+/* chuột */
+document.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('.ti[data-pid]');if(!t)return;
+ drag={id:t.dataset.pid};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag.id);setTimeout(()=>t.classList.add('dragging'),0)});
+document.addEventListener('dragover',e=>{if(!drag)return;const t=dropTarget(e.clientX,e.clientY,e.target);
+ if(t){e.preventDefault();e.dataTransfer.dropEffect='move';mark(t)}else clearMarks()});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearMarks()});
+document.addEventListener('drop',e=>{if(!drag)return;const t=dropTarget(e.clientX,e.clientY,e.target);
+ if(t){e.preventDefault();place(drag.id,t.slot,t.ref,t.before);endDrag();render();toast('Đã cập nhật lịch trình')}else endDrag()});
+document.addEventListener('dragend',endDrag);
+/* cảm ứng: nhấn giữ ~0,35 giây rồi kéo */
+function startTouch(){if(!tch)return;const t=tch.t,r=t.getBoundingClientRect(),k=r.width/t.offsetWidth||1;
+ tch.on=true;drag={id:tch.id};tch.dx=tch.x-r.left;tch.dy=tch.y-r.top;
+ const g=t.cloneNode(true);g.removeAttribute('draggable');g.classList.add('ghost');
+ g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${t.offsetWidth}px;z-index:100;pointer-events:none;opacity:.95;transform-origin:0 0;transform:scale(${k*1.03});box-shadow:0 12px 28px rgba(0,0,0,.28)`;
+ document.body.appendChild(g);tch.ghost=g;t.classList.add('dragging');if(navigator.vibrate)navigator.vibrate(15)}
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1||e.target.closest('[data-a]'))return;
+ const t=e.target.closest('.ti[data-pid]');if(!t)return;const p=e.touches[0];
+ tch={t,id:t.dataset.pid,x:p.clientX,y:p.clientY,on:false,ghost:null,timer:setTimeout(startTouch,350)}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tch)return;const p=e.touches[0];
+ if(!tch.on){if(Math.hypot(p.clientX-tch.x,p.clientY-tch.y)>8){clearTimeout(tch.timer);tch=null}return}
+ e.preventDefault();
+ tch.ghost.style.left=(p.clientX-tch.dx)+'px';tch.ghost.style.top=(p.clientY-tch.dy)+'px';
+ const sc=tch.t.closest('.scr')||$('#root'),r=sc.getBoundingClientRect();
+ if(p.clientY<r.top+50)sc.scrollTop-=12;else if(p.clientY>r.bottom-50)sc.scrollTop+=12;
+ mark(dropTarget(p.clientX,p.clientY))},{passive:false});
+function endTouch(e,ok){if(!tch)return;clearTimeout(tch.timer);const c=tch;tch=null;if(!c.on)return;
+ lastTouch=Date.now();if(c.ghost)c.ghost.remove();
+ let done=false;if(ok){const p=e.changedTouches[0],t=dropTarget(p.clientX,p.clientY);if(t){place(c.id,t.slot,t.ref,t.before);done=true}}
+ endDrag();render();if(done)toast('Đã cập nhật lịch trình')}
+document.addEventListener('touchend',e=>endTouch(e,true));
+document.addEventListener('touchcancel',e=>endTouch(e,false));
+document.addEventListener('contextmenu',e=>{if(tch&&tch.on)e.preventDefault()});
 /* ---------- ẢNH THẬT CỦA ĐỊA ĐIỂM ----------
    Cách hoạt động: khi mở trang, tự tìm ảnh trên Wikipedia / Wikimedia Commons cho từng địa điểm,
    thử tải trước, ảnh nào tải được mới dùng. Nếu offline hoặc không tìm thấy thì giữ nền gradient.
@@ -422,6 +533,58 @@ async function loadPlace(id){
   rt.setProperty(`--im-${id}-${k}`,`linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.4) 100%),url("${ok[k%ok.length]}")`);
   rt.setProperty(`--lb-${id}-${k}`,lb)}
 }
+/* ---------- i18n (VI / EN): dịch lại phần chữ sau mỗi lần render ---------- */
+const NAMES=[[/Bưu điện Trung tâm Sài Gòn/g,'Saigon Central Post Office'],[/Phố ẩm thực Vĩnh Khánh/g,'Vinh Khanh Food Street'],[/Công viên bờ sông Thủ Thiêm/g,'Thu Thiem Riverside Park'],[/Quán cà phê chung cư 42 Nguyễn Huệ/g,'42 Nguyen Hue Apartment Café'],[/Nhà thờ Đức Bà/g,'Notre-Dame Cathedral Basilica'],[/Chợ Bến Thành/g,'Ben Thanh Market'],
+ [/Quận 10(?!\d)/g,'District 10'],[/Quận 1(?!\d)/g,'District 1'],[/Quận 3(?!\d)/g,'District 3'],[/Quận 4(?!\d)/g,'District 4'],[/Quận 5(?!\d)/g,'District 5'],[/Quận 7(?!\d)/g,'District 7'],[/Bình Thạnh/g,'Binh Thanh'],[/Phú Nhuận/g,'Phu Nhuan'],[/TP\. Thủ Đức/g,'Thu Duc City'],[/Gò Vấp/g,'Go Vap'],[/TP\.HCM/g,'HCMC'],[/Sài Gòn/g,'Saigon'],[/Miễn phí/g,'Free'],[/Đáng tin/g,'Trusted']];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pl=(n,a,b)=>n+' '+(+n===1?a:b);
+const RX=[
+ [/^Đã lưu \((\d+)\)$/,(m,n)=>`Saved (${n})`],
+ [/^(\d+) địa điểm$/,(m,n)=>pl(n,'place','places')],
+ [/^(\d+) kết quả gần (.+)$/,(m,n,d)=>pl(n,'result','results')+' near '+d],
+ [/^khoảng (\d+) giờ$/,(m,n)=>`about ${n} ${+n===1?'hour':'hours'}`],
+ [/^(.+) · (\d+) người · Ngân sách (.+)$/,(m,d,n,b)=>`${d} · ${pl(n,'person','people')} · Budget ${b}`],
+ [/^Bước (\d)\/3: (.+)$/,(m,n,t)=>`Step ${n}/3: ${EN[t]||t}`],
+ [/^BƯỚC (\d)\/3$/,(m,n)=>`STEP ${n}/3`],
+ [/^Bước (\d)\/3 · (.+)$/,(m,n,t)=>`Step ${n}/3 · ${EN[t]||t}`],
+ [/^Khám phá \/ (.+?) \/ (.+)$/,(m,d,n)=>`Explore / ${d} / ${n}`],
+ [/^Đánh giá: (.+)$/,(m,n)=>`Review: ${n}`],
+ [/^Trung bình (.+)$/,(m,v)=>`Average ${v}`],
+ [/^Thực chi: (.+)$/,(m,v)=>`Actual spend: ${v}`],
+ [/^Thực chi (.+)$/,(m,v)=>`Actual spend ${v}`],
+ [/^Xem tất cả (\d+) đánh giá$/,(m,n)=>`See all ${n} reviews`],
+ [/^(\d+) đánh giá, (\d+) xác minh Đã đến$/,(m,a,b)=>`${a} reviews, ${b} verified “Been there”`],
+ [/^(\d+) tháng (\d+), (\d{4})$/,(m,d,mo,y)=>`${MON[mo-1]} ${d}, ${y}`],
+ [/^Xác nhận Đã đến · Thực chi (.+)$/,(m,v)=>`Been-there verified · Actual spend ${v}`],
+ [/^Cách (\d+) m · Xác minh Đã đến$/,(m,n)=>`${n} m away · “Been there” verified`],
+ [/^Đã xác nhận bạn đang ở gần địa điểm \(cách (\d+) m\)$/,(m,n)=>`Confirmed you are near the place (${n} m away)`],
+ [/^Đã đính kèm (\d+) hóa đơn$/,(m,n)=>`${n} receipt attached`],
+ [/^Chọn buổi cho (.+)$/,(m,n)=>`Choose a time of day for ${n}`],
+ [/^Chọn từ danh sách đã lưu để thêm vào buổi (.+)$/,(m,b)=>`Pick from your saved list to add to ${({sáng:'morning',chiều:'afternoon',tối:'evening'})[b]||b}`],
+ [/^\+ Thêm địa điểm vào (.+)$/,(m,b)=>`+ Add a place to ${({sáng:'morning',chiều:'afternoon',tối:'evening'})[b]||b}`],
+ [/^Đánh giá về (.+) đang chờ duyệt\. Hộ chiếu của bạn đã được cập nhật\.$/,(m,n)=>`Your review of ${n} is awaiting approval. Your passport has been updated.`],
+ [/^(\d+)\/300$/,(m,n)=>`${n}/300`],
+ [/^(\d+)\/5$/,(m,n)=>`${n}/5`],
+ [/^(\d+) tuần liên tiếp$/,(m,n)=>`${n} weeks in a row`]
+];
+function nm(o){for(const [r,e] of NAMES)o=o.replace(r,e);return o}
+function tr(str){
+ if(LANG!=='en'||typeof str!=='string')return str;
+ const k=str.trim();if(!k)return str;
+ let o=EN[k];
+ if(o===undefined){for(const [r,f] of RX){const m=k.match(r);if(m){o=f(...m);break}}}
+ if(o===undefined)o=k;
+ o=nm(o).replace(/(\d),(\d)(?!\d)/g,'$1.$2').replace(/(\d)\.(\d{3})(?!\d)/g,'$1,$2');
+ return str.replace(k,()=>o)}
+function trDom(root){
+ if(LANG!=='en')return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];
+ while(n=w.nextNode())L.push(n);
+ L.forEach(n=>{const p=n.parentElement;if(!p||/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.tagName))return;
+  let v;if(p.closest('.nt')){const k=n.nodeValue.trim();v=EN[k]!==undefined?n.nodeValue.replace(k,()=>EN[k]):n.nodeValue}else v=tr(n.nodeValue);
+  if(v!==n.nodeValue)n.nodeValue=v});
+ root.querySelectorAll('[placeholder],[title]').forEach(e=>{['placeholder','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}})})}
+const EN={"Khám phá": "Explore", "Bản đồ": "Map", "Chuyến đi": "Trips", "Hộ chiếu": "Passport", "Đăng nhập": "Log in", "Tham gia": "Join", "Đi đâu hôm nay": "Where to today", "ở Sài Gòn?": "in Saigon?", "Địa điểm có đánh giá từ người đã thật sự đến, kèm chi phí thực tế và ảnh thật.": "Places reviewed by people who actually went, with real costs and real photos.", "Tìm kiếm": "Search", "Phiêu lưu": "Adventure", "Ăn uống": "Food & drink", "Dưới 200.000đ": "Under 200,000đ", "Gần tôi": "Near me", "Khu vực": "Area", "Nổi bật tuần này": "Trending this week", "Cộng đồng": "Community", "Đã lưu": "Saved", "Lưu": "Save", "Miễn phí": "Free", "Dữ liệu còn ít": "Limited data", "Thông tin tham khảo": "Reference info", "Chưa có đánh giá": "No reviews yet", "Vừa ghé một nơi? Chia sẻ trong 90 giây.": "Just visited somewhere? Share in 90 seconds.", "Ảnh thật, chi phí thực tế và một vài dòng nhận xét là đủ.": "Real photos, real costs and a few lines of feedback are enough.", "Viết đánh giá": "Write a review", "Địa điểm, quận, trải nghiệm…": "Place, district, experience…", "Tìm": "Search", "Dưới 100.000đ": "Under 100,000đ", "Mở cửa bây giờ": "Open now", "Danh sách": "List", "Chỉ đánh giá đã xác minh": "Verified reviews only", "Đang ẩn 1 nơi chưa có đánh giá. Tắt bộ lọc để xem.": "1 place without reviews is hidden. Turn off the filter to see it.", "Dạo đang có dữ liệu ở TP.HCM. Địa điểm ngoài khu vực sẽ chưa hiển thị.": "Dạo currently has data for HCMC. Places outside the area are not shown yet.", "Đang xem dạng danh sách. Chọn “Bản đồ” để xem vị trí các địa điểm.": "Viewing as a list. Choose “Map” to see where the places are.", "Quận 1, Di tích kiến trúc": "District 1, Architectural landmark", "Quận 1, Quán cà phê": "District 1, Café", "Chia sẻ": "Share", "Giới thiệu": "About", "Công trình kiến trúc Pháp cuối thế kỷ 19, vẫn đang hoạt động như bưu điện và là điểm chụp ảnh quen thuộc ở trung tâm thành phố.": "A late 19th-century French colonial building that still works as a post office and is a favourite photo spot in the city centre.", "Giờ mở cửa": "Opening hours", "Mức giá": "Price level", "Miễn phí vào cửa": "Free entry", "Thời gian ghé": "Time needed", "30 – 60 phút": "30 – 60 min", "Đánh giá từ người đã đến": "Reviews from people who went", "Đã xác minh": "Verified", "Đã đến": "Been there", "Mới": "New", "Nên đến buổi sáng trước 9h, ít người và ánh sáng đẹp. Gửi xe bên hông nhà thờ 10.000đ, nước mua ở quán đối diện.": "Go before 9am: fewer people and lovely light. Parking beside the cathedral is 10,000đ, and you can buy water at the shop opposite.", "Báo cáo": "Report", "Cuối tuần khá đông, mình xếp hàng khoảng 15 phút để chụp ảnh trong sảnh. Phù hợp đi cùng bạn bè.": "Fairly crowded on weekends; I queued about 15 minutes for photos in the hall. Great with friends.", "Điểm tin cậy": "Trust score", "Chi phí": "Cost", "Tham khảo": "Reference", "Thực chi từ cộng đồng": "Actual spend from the community", "+ Thêm vào chuyến đi": "+ Add to trip", "Quán cà phê trong chung cư cũ, nổi tiếng với các tầng bán hàng nhỏ và ban công nhìn ra phố đi bộ.": "A café inside an old apartment block, known for its small shops on every floor and a balcony overlooking the walking street.", "Chưa ai chia sẻ về nơi này": "Nobody has shared about this place yet", "Bạn đã đến đây? Ảnh thật và chi phí thực tế sẽ giúp người sau quyết định dễ hơn.": "Been here? Real photos and real costs help the next person decide.", "Trở thành người đánh giá đầu tiên": "Be the first reviewer", "Dạo không hiển thị điểm sao khi chưa có người đã đến chia sẻ. Thông tin bên dưới lấy từ nguồn tham khảo.": "Dạo does not show a star rating until someone who has been there shares. The info below comes from reference sources.", "Chưa có dữ liệu": "No data yet", "Thêm vào lịch trình": "Add to itinerary", "Chọn buổi cho": "Choose a time of day for", "Sáng": "Morning", "Chiều": "Afternoon", "Tối": "Evening", "Sắp tới": "Upcoming", "Đã đi": "Completed", "Chuyến mới": "New trip", "Tạo chuyến mới": "Create new trip", "Xem ngoại tuyến": "View offline", "Thêm từ Khám phá": "Add from Explore", "Kéo để đổi buổi hoặc thứ tự": "Drag to change time of day or order", "Đến trước 9h để chụp ảnh sảnh, mang theo tiền lẻ gửi xe.": "Arrive before 9am for hall photos; bring small change for parking.", "Thêm ghi chú": "Add a note", "Kéo địa điểm vào đây hoặc bấm để thêm": "Drag a place here or tap to add", "Đặt bàn trước 18h30, mang tiền mặt.": "Book a table before 6:30pm and bring cash.", "Chi phí đã biết": "Known cost", "Ngân sách còn lại": "Budget left", "Chưa rõ giá": "Price unknown", "Tổng thời gian": "Total time", "Ghi chú địa điểm": "Place note", "Ghi chú của bạn": "Your note", "Gợi ý nhanh": "Quick suggestions", "Đặt bàn trước": "Book a table ahead", "Mang tiền mặt": "Bring cash", "Đến sớm tránh đông": "Arrive early to avoid crowds", "Mang theo áo mưa": "Bring a raincoat", "Chụp ảnh đẹp ở đây": "Great photo spot", "Xóa ghi chú": "Delete note", "Lưu ghi chú": "Save note", "Ví dụ: đến trước 9h, gửi xe bên hông, nhớ mang tiền mặt…": "e.g. arrive before 9am, park at the side, remember cash…", "Đặt tên và thông tin cơ bản, bạn có thể thêm địa điểm sau.": "Give it a name and the basics. You can add places later.", "Tên chuyến": "Trip name", "Ngày đi": "Departure date", "Ngày về": "Return date", "Số người": "Travellers", "Ngân sách (đ)": "Budget (đ)", "Bắt đầu từ": "Start from", "Chuyến trống": "Empty trip", "Sao chép chuyến đang xem": "Copy the current trip", "Hủy": "Cancel", "Tạo chuyến": "Create trip", "Ví dụ: Cuối tuần ở Quận 3": "e.g. Weekend in District 3", "Hãy đặt tên cho chuyến đi.": "Please name your trip.", "Ngày về phải sau hoặc trùng ngày đi.": "Return date must be on or after the departure date.", "Cuối tuần ở Quận 1": "Weekend in District 1", "Đêm ăn vặt Quận 4": "Street-food night in District 4", "Dạo Thủ Thiêm cùng gia đình": "Thu Thiem stroll with family", "Quán ốc đầu phố đông nhất, nên đi sớm.": "The snail stall at the start of the street is the busiest; go early.", "Cấp 2, Đã xác minh": "Level 2, Verified", "Còn 1 đánh giá hữu ích nữa để lên Đóng góp tin cậy": "1 more helpful review to reach Trusted Contributor", "Bạn đã đủ điều kiện lên Đóng góp tin cậy": "You qualify for Trusted Contributor", "Đã đủ điều kiện lên Đóng góp tin cậy": "You qualify for Trusted Contributor", "Chia sẻ hộ chiếu": "Share passport", "địa điểm đã đến": "places visited", "quận đã ghé": "districts visited", "đánh giá đã đăng": "reviews posted", "3 tuần": "3 weeks", "liên tiếp có hoạt động": "active in a row", "Bản đồ quận đã ghé": "Districts visited", "Bộ sưu tập tem": "Stamp collection", "Bưu điện": "Post Office", "Đức Bà": "Notre-Dame", "Bến Thành": "Ben Thanh", "Vĩnh Khánh": "Vinh Khanh", "Thủ Thiêm": "Thu Thiem", "Huy hiệu": "Badges", "Người tiên phong": "Pioneer", "Đã xác minh 10 lần Đã đến": "Verified “Been there” 10 times", "Đánh giá gần đây": "Recent reviews", "Đã đăng": "Published", "Đang chờ duyệt": "Awaiting approval", "Đã gỡ": "Removed", "Khám phá tiếp": "Keep exploring", "Thoát": "Exit", "Ảnh thật và xác nhận đã đến": "Real photos and “Been there” check", "Kéo ảnh vào đây hoặc chọn từ máy": "Drag photos here or choose from your device", "Ảnh chụp tại chỗ giúp người sau tin đánh giá của bạn hơn.": "Photos taken on the spot help others trust your review.", "Chọn ảnh": "Choose photos", "Thêm hóa đơn hoặc vé": "Add a receipt or ticket", "Không bắt buộc": "Optional", "Tiếp tục": "Continue", "Chấm điểm và chi phí thực tế": "Ratings and actual cost", "Cảnh quan": "Scenery", "Dịch vụ": "Service", "Trải nghiệm": "Experience", "Bạn đã chi bao nhiêu?": "How much did you spend?", "Gồm vé, gửi xe, đồ ăn uống. Khoản này sẽ hiển thị là “Thực chi”.": "Include tickets, parking, food and drinks. This will show as “Actual spend”.", "Quay lại": "Back", "Nhận xét của bạn": "Your feedback", "Nói để nhập": "Dictate", "Điều hữu ích": "Helpful tips", "Gửi xe dễ": "Easy parking", "Nên đi buổi sáng": "Best in the morning", "Chụp ảnh đẹp": "Good for photos", "Lưu ý": "Heads-up", "Đông cuối tuần": "Busy on weekends", "Cần mang tiền mặt": "Cash needed", "Gửi đánh giá": "Submit review", "Chia sẻ điều bạn muốn người sau biết: nên đi lúc nào, đi với ai, có gì cần lưu ý…": "Share what you want the next visitor to know: when to go, who with, anything to watch out for…", "Nên đến buổi sáng, ít người và ánh sáng đẹp.": "Go in the morning: fewer people and lovely light.", "Hãy viết ít nhất vài từ trước khi gửi.": "Please write at least a few words before submitting.", "Đăng nhập để gửi đánh giá": "Log in to submit your review", "Bản nháp của bạn được giữ nguyên. Bạn sẽ quay lại đúng bước đang làm.": "Your draft is kept. You will return to the exact step you were on.", "Tiếp tục với Google": "Continue with Google", "hoặc dùng email": "or use email", "Chúng tôi chỉ dùng email để xác minh tài khoản.": "We only use your email to verify your account.", "Vui lòng nhập email hợp lệ.": "Please enter a valid email.", "MỘT CHÚT ĐI, MỘT CHÚT VUI": "A LITTLE TRAVEL, A LITTLE FUN", "Đi đâu hôm nay ở TP.HCM?": "Where to today in HCMC?", "Tất cả →": "See all →", "Tìm kiếm & bản đồ": "Search & map", "Gần nhất ↓": "Nearest ↓", "Chi tiết địa điểm": "Place details", "Chuyến đi của bạn": "Your trips", "+ Tạo mới": "+ New", "Lịch trình": "Itinerary", "Nhấn biểu tượng ⋮⋮ để chuyển buổi, hoặc nhấn giữ để kéo.": "Tap the ⋮⋮ icon to move to another time of day, or press and hold to drag.", "Chuyển sang buổi kế tiếp": "Move to the next time of day", "Chạm + để chọn buổi và thêm vào lịch trình.": "Tap + to choose a time of day and add to your itinerary.", "Hộ chiếu du lịch": "Travel passport", "Cài đặt": "Settings", "Chia sẻ góc nhìn của bạn": "Share your perspective", "Chọn ảnh từ máy": "Choose from device", "Hoặc chụp ảnh ngay": "Or take a photo now", "Ảnh minh họa địa điểm, không phải ảnh khách hàng tải lên": "Illustrative place photos, not photos uploaded by customers", "Đã xác nhận bạn đang ở gần địa điểm": "Confirmed you are near the place", "Bản nháp được giữ lại khi bạn thoát.": "Your draft is saved when you exit.", "Sẵn sàng chia sẻ": "Ready to share", "Bạn có thể quay lại để chỉnh sửa.": "You can go back to edit.", "Cảm ơn bạn đã chia sẻ!": "Thanks for sharing!", "Xem hộ chiếu": "View passport", "Về Khám phá": "Back to Explore", "Bản nháp được giữ an toàn": "Your draft is safe", "Ảnh": "Photo", "Ảnh thật": "Real photos", "Chấm điểm & chi phí": "Ratings & cost", "Nhận xét": "Feedback", "Chấm điểm &amp; chi phí": "Ratings & cost", "Dạo — Demo tương tác Web & App": "Dạo — Interactive Web & App demo", "Đã lưu địa điểm": "Place saved", "Đã bỏ lưu": "Removed from saved", "Đã đặt lại demo": "Demo reset", "Đã cập nhật kết quả": "Results updated", "Đã thêm vào lịch trình": "Added to itinerary", "Đã cập nhật lịch trình": "Itinerary updated", "Đã lưu bản nháp đánh giá": "Review draft saved", "Đã sao chép liên kết": "Link copied", "Đã sao chép liên kết chia sẻ": "Share link copied", "Đã sao chép liên kết hộ chiếu": "Passport link copied", "Đã gửi báo cáo cho quản trị viên": "Report sent to the moderators", "Danh sách đầy đủ chưa có trong thiết kế": "The full list is not in this design yet", "Cài đặt chưa có trong thiết kế": "Settings are not in this design yet", "Màn chi tiết chỉ có thiết kế cho Bưu điện và Café 42": "Detail screens are only designed for the Post Office and Café 42", "Đăng nhập thành công · bản nháp được giữ nguyên": "Logged in · your draft is kept", "Đã tạo chuyến mới": "New trip created", "Đã lưu ghi chú": "Note saved", "Đã xóa ghi chú": "Note deleted"};
 Object.keys(SRC).forEach(id=>loadPlace(id));
 render();
 </script>
